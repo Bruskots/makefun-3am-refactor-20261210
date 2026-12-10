@@ -15,6 +15,9 @@ SENTENCE = (
 
 
 def main() -> None:
+    # The kit gate requires 1-160 chars of non-whitespace text.
+    assert 1 <= len(SENTENCE) <= 160, "sentence must fit the 1-160 char gate"
+    assert SENTENCE.strip(), "sentence must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE + "\n")
